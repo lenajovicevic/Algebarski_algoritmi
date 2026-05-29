@@ -8,21 +8,11 @@ namespace Algebarski_algoritmi
 {
     internal class Program
     {
-        static int[] p;
-        static int st;
         static int brp;
         static int[] prosti;
-        static public int nadji(int x)
-        {
-            for (int i = 0; i < st; i++)
-            {
-                if (p[i] == x) return i;
-            }
-            return -1;
-        }
         static public int nadjipoz(int x)
         {
-            int y = 0;
+            int y = -1;
             for (int i = 0; i < brp; i++)
             {
                 if(prosti[i] == x) {  y = i; break; }
@@ -47,41 +37,26 @@ namespace Algebarski_algoritmi
         {
             Console.WriteLine("Unesite broj:");
             int n = Convert.ToInt32(Console.ReadLine());
-            p = new int[50];
-            int[] s = new int[50];
             brp = 0;
-            st = 0;
             int u = n;
             int k = 2;
             prosti = new int[50];
             int[] stprostih = new int[50];
+            int v = 1;
             while (n > 1)
             {
                 if ((n % k) == 0)
                 {
-                    int poz = nadji(k);
+                    int poz = nadjipoz(k);
                     if (poz > -1)
                     {
-                        s[poz]++;
-                        bool dalije = prost(k);
-                        if (dalije == true)
-                        {
-                            int z = nadjipoz(k);
-                            stprostih[z]++;
-                        }
+                        stprostih[poz]++;
                     }
                     else
                     {
-                        p[st] = k;
-                        s[st] = 1;
-                        bool dalije = prost(k);
-                        if (dalije == true)
-                        {
-                            prosti[brp] = k;
-                            stprostih[brp] = 1;
-                            brp++;
-                        }
-                        st++;
+                        prosti[brp] = k;
+                        stprostih[brp] = 1;
+                        brp++;
                     }
                     n = n / k;
                 }
@@ -99,11 +74,11 @@ namespace Algebarski_algoritmi
                 Console.Write("{0}^{1}", prosti[i], stprostih[i]);
                 if(i < brp - 1) { Console.Write(" * "); }
             }
-            Console.WriteLine("\nDelioci su:");
-            for (int i = 0; i < st; i++)
+            for (int i = 0; i < brp; i++)
             {
-                Console.WriteLine("{0}, pojavljuje se {1} puta", p[i], s[i]);
+                v *= (stprostih[i] + 1);
             }
+            Console.WriteLine("\nBroj delilaca je: {0}", v);
             Console.WriteLine("Broj uzajamnih delilaca je: {0}", y);
         }
     }
